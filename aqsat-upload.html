@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أقساط — حاسبة القسط الشهري والفايدة وجدول السداد | Eng Amer Karim · AK125</title>
+<meta name="description" content="احسب القسط الشهري لأي تمويل، وإجمالي الفايدة، وجدول سداد شهر بشهر: القسط والفايدة وأصل الدين والرصيد المتبقي.">
+<meta name="author" content="Eng Amer Karim">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Eng Amer Karim","identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","sameAs":["https://github.com/amerkarimhm","https://www.youtube.com/@Elfolazy","https://www.instagram.com/amer_karim181","https://cv-amer.vercel.app/"]}
+</script>
+<style>
+  :root{
+    --bg:#080a0f; --bg2:#0d1119; --card:#111725; --card2:#18202f;
+    --line:rgba(140,230,180,.16); --line2:rgba(255,255,255,.08);
+    --mint:#8ce6b4; --mint2:#c6f7da; --amber:#ffcf7a; --sky:#8fc9ff;
+    --txt:#eef4f9; --dim:#9fb0c0; --r:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1000px 520px at 84% -10%, rgba(140,230,180,.13), transparent 62%),
+      radial-gradient(900px 480px at 6% 6%, rgba(143,201,255,.10), transparent 60%),
+      var(--bg);
+    color:var(--txt);font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,-apple-system,sans-serif;
+    line-height:1.78;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--mint2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+  header.site{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+    background:linear-gradient(180deg,rgba(8,10,15,.95),rgba(8,10,15,.72));border-bottom:1px solid var(--line)}
+  .topbar{display:flex;align-items:center;gap:14px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .ak{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--mint),#3f9c6a);color:#04140b;font-weight:900;font-size:14px;
+    box-shadow:0 6px 18px rgba(140,230,180,.22)}
+  .brand .nm{font-size:15px;font-weight:700}
+  .brand .id{font-size:12px;color:var(--mint2);font-weight:600;opacity:.9}
+  nav.main{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+  nav.main a{color:var(--dim);font-size:14px;padding:8px 12px;border-radius:11px;border:1px solid transparent}
+  nav.main a:hover{color:var(--txt);background:rgba(255,255,255,.05);text-decoration:none}
+  .snd{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);font-family:inherit;
+    background:rgba(255,255,255,.04);border:1px solid var(--line2);padding:7px 12px;border-radius:12px;cursor:pointer}
+  .snd[aria-pressed="true"]{color:var(--mint);border-color:rgba(140,230,180,.45);background:rgba(140,230,180,.10)}
+  .dot{width:8px;height:8px;border-radius:50%;background:#66748a}
+  .snd[aria-pressed="true"] .dot{background:var(--mint);box-shadow:0 0 10px var(--mint)}
+
+  .hero{border-bottom:1px solid var(--line)}
+  .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;padding:44px 0 40px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mint2);
+    border:1px solid var(--line);background:rgba(140,230,180,.07);padding:5px 12px;border-radius:999px}
+  h1{font-size:clamp(30px,5vw,50px);line-height:1.25;margin:14px 0 10px;letter-spacing:-.5px}
+  h1 span{color:var(--amber)}
+  .lead{color:var(--dim);font-size:16.5px;max-width:52ch;margin:0 0 18px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap}
+  .stat{background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:14px;padding:9px 14px;min-width:120px}
+  .stat b{display:block;font-size:19px;color:var(--mint2);font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--dim)}
+
+  .scene{position:relative;height:330px;border-radius:26px;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 0%, #14202c, #070a0f 72%);border:1px solid var(--line2);
+    padding:22px 18px 16px;display:flex;flex-direction:column;justify-content:space-between}
+  .scene h3{margin:0;font-size:12.5px;color:var(--dim);font-weight:500}
+  .scene svg{width:100%;height:190px}
+  .legend{display:flex;gap:14px;font-size:11.5px;color:var(--dim);flex-wrap:wrap}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:5px}
+  .scene-cap{font-size:12px;color:#cfe0ee;background:rgba(4,7,12,.6);border:1px solid var(--line2);
+    padding:6px 10px;border-radius:10px;align-self:flex-start}
+
+  section{padding:46px 0;border-bottom:1px solid var(--line2);scroll-margin-top:78px}
+  .sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+  h2{font-size:clamp(22px,3.2vw,30px);margin:0;letter-spacing:-.3px}
+  .sec-h p{margin:0;color:var(--dim);font-size:14px;max-width:48ch}
+  .tnum{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+
+  .panel{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:20px}
+  .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:13px;color:var(--dim)}
+  input[type=number],select{font-family:inherit;font-size:15px;color:var(--txt);background:var(--card2);
+    border:1px solid var(--line2);border-radius:12px;padding:11px 12px;width:100%;direction:ltr;text-align:left}
+  select{direction:rtl;text-align:right}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  button.act{font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;padding:12px 18px;border-radius:13px;
+    border:1px solid var(--line);background:linear-gradient(160deg,rgba(140,230,180,.22),rgba(140,230,180,.06));color:var(--mint2)}
+  button.act:hover{border-color:var(--mint);color:#fff}
+  button.act.ghost{background:rgba(255,255,255,.03);color:var(--txt);border-color:var(--line2)}
+  .hint{font-size:12.5px;color:var(--dim);margin:12px 0 0}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+  .kv{background:var(--card2);border:1px solid var(--line2);border-radius:14px;padding:11px 13px}
+  .kv span{display:block;font-size:11.5px;color:var(--dim)}
+  .kv b{font-size:18px;color:var(--mint2);font-variant-numeric:tabular-nums}
+  .kv.hi{border-color:rgba(255,207,122,.45);background:rgba(255,207,122,.10)}
+  .kv.hi b{color:var(--amber);font-size:22px}
+
+  .tablewrap{margin-top:18px;overflow-x:auto;border:1px solid var(--line2);border-radius:16px;max-height:520px}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+  thead th{text-align:right;font-size:12px;font-weight:600;color:var(--dim);background:rgba(255,255,255,.035);
+    padding:10px 12px;border-bottom:1px solid var(--line2);white-space:nowrap;position:sticky;top:0;backdrop-filter:blur(8px)}
+  tbody td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.05);font-variant-numeric:tabular-nums}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:rgba(140,230,180,.06)}
+
+  .about{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+  .about p{color:var(--dim);margin:0 0 10px}
+  .note{background:rgba(255,207,122,.08);border:1px solid rgba(255,207,122,.28);border-radius:16px;padding:16px}
+  .note b{color:var(--amber)}
+  .note p{margin:6px 0 0;font-size:14px}
+  .note.m{background:rgba(140,230,180,.08);border-color:rgba(140,230,180,.28)}
+  .note.m b{color:var(--mint2)}
+  .eq{display:block;margin-top:8px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--dim);
+    direction:ltr;text-align:left;background:rgba(0,0,0,.3);border-radius:9px;padding:8px 10px;overflow-x:auto;white-space:nowrap}
+
+  footer.site{padding:26px 0 34px}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--dim);font-size:13.5px}
+  .foot .who{display:flex;align-items:center;gap:10px;color:var(--txt);font-weight:600}
+
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:1fr;padding:30px 0 26px}
+    .scene{height:300px;order:-1}
+    .fields{grid-template-columns:1fr 1fr}
+    .about{grid-template-columns:1fr}
+    nav.main{display:none}
+    .topbar{height:58px}
+  }
+  @media (max-width:560px){
+    .fields{grid-template-columns:1fr}
+    section{padding:34px 0}
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap topbar">
+    <div class="brand">
+      <div class="ak">AK</div>
+      <div>
+        <div class="nm">Eng Amer Karim</div>
+        <div class="id">AK125</div>
+      </div>
+    </div>
+    <nav class="main">
+      <a href="#calc">الحاسبة</a>
+      <a href="#results">النتايج</a>
+      <a href="#schedule">جدول السداد</a>
+      <a href="#about">عن المشروع</a>
+    </nav>
+    <button class="snd" id="sndBtn" aria-pressed="false" type="button"><span class="dot"></span><span id="sndTxt">صوت: مقفول</span></button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="kicker">● قسط شهري · فايدة · جدول سداد</span>
+      <h1>أقساط<span>.</span> اعرف قسطك<br>وفايدتك الحقيقية</h1>
+      <p class="lead">اكتب مبلغ التمويل ونسبة الفايدة السنوية وعدد الشهور، والصفحة تحسب القسط الشهري بمعادلة القرض، وإجمالي اللي هتدفعه، والفايدة لوحدها، وجدول سداد شهر بشهر بالأصل والفايدة والرصيد المتبقي.</p>
+      <div class="stats">
+        <div class="stat"><b id="stMonthly">3,615</b><span>القسط الشهري</span></div>
+        <div class="stat"><b id="stTotal">130,149</b><span>إجمالي المدفوع</span></div>
+        <div class="stat"><b id="stInterest">30,149</b><span>إجمالي الفايدة</span></div>
+      </div>
+    </div>
+    <div class="scene">
+      <h3>أول 12 شهر: أصل الدين مقابل الفايدة</h3>
+      <svg id="chart" viewBox="0 0 320 190" role="img" aria-label="رسم أعمدة يوضح توزيع القسط بين الأصل والفايدة"></svg>
+      <div class="legend"><span><i style="background:#8ce6b4"></i>أصل الدين</span><span><i style="background:#ffcf7a"></i>الفايدة</span></div>
+      <div class="scene-cap" id="cap">كل عمود = قسط شهر</div>
+    </div>
+  </div>
+</div>
+
+<main>
+<section id="calc">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>بيانات التمويل</h2>
+      <p>كل الأرقام بتتحدث أوتوماتيك. النسبة اللي تكتبها هي اللي بتحدد النتيجة.</p>
+    </div>
+    <div class="panel">
+      <div class="fields">
+        <div class="field">
+          <label for="amount">مبلغ التمويل</label>
+          <input id="amount" type="number" min="1000" step="1000" value="100000">
+        </div>
+        <div class="field">
+          <label for="rate">الفايدة السنوية %</label>
+          <input id="rate" type="number" min="0" max="100" step="0.1" value="18">
+        </div>
+        <div class="field">
+          <label for="months">عدد الشهور</label>
+          <input id="months" type="number" min="1" max="360" step="1" value="36">
+        </div>
+      </div>
+      <div class="btns">
+        <button class="act" id="goBtn" type="button">احسب</button>
+        <button class="act ghost" id="r1" type="button">12 شهر</button>
+        <button class="act ghost" id="r2" type="button">36 شهر</button>
+        <button class="act ghost" id="r3" type="button">60 شهر</button>
+        <button class="act ghost" id="r4" type="button">بدون فايدة</button>
+      </div>
+      <p class="hint" id="hint">الحساب بمعادلة القرض الثابت (قسط متساوي)، ومش بيشمل أي مصاريف إدارية أو تأمين ممكن تزيدها الجهة الممولة.</p>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>النتايج</h2>
+      <p>كل رقم محسوب من البيانات اللي فوق في اللحظة دي.</p>
+    </div>
+    <div class="cards">
+      <div class="kv hi"><span>القسط الشهري</span><b id="kMonthly">—</b></div>
+      <div class="kv"><span>إجمالي المدفوع</span><b id="kTotal">—</b></div>
+      <div class="kv"><span>إجمالي الفايدة</span><b id="kInterest">—</b></div>
+      <div class="kv"><span>نسبة الفايدة من المبلغ</span><b id="kPct">—</b></div>
+      <div class="kv"><span>الفايدة الشهرية</span><b id="kRateM">—</b></div>
+      <div class="kv"><span>عدد الأقساط</span><b id="kCount">—</b></div>
+      <div class="kv"><span>أول شهر: فايدة</span><b id="kFirstInt">—</b></div>
+      <div class="kv"><span>آخر شهر: فايدة</span><b id="kLastInt">—</b></div>
+    </div>
+    <div class="note m" style="margin-top:16px">
+      <b>المعادلة المستخدمة</b>
+      <p>القسط = المبلغ × r ÷ (1 − (1 + r)⁻ⁿ)، حيث r = الفايدة السنوية ÷ 12 ÷ 100، وn = عدد الشهور. لو الفايدة صفر، القسط = المبلغ ÷ عدد الشهور.</p>
+      <span class="eq" id="eqLine">M = P·r/(1-(1+r)^-n)</span>
+    </div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>جدول السداد</h2>
+      <p>شهر بشهر: القسط، الفايدة، أصل الدين، والرصيد المتبقي.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>الشهر</th><th>القسط</th><th>الفايدة</th><th>أصل الدين</th><th>الرصيد المتبقي</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="btns">
+      <button class="act ghost" id="moreBtn" type="button">اعرض كل الشهور</button>
+    </div>
+    <p class="hint" id="schedHint">معروض أول 12 شهر. اضغط الزرار تشوف الجدول كامل.</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-h"><h2>عن المشروع</h2><p>إزاي الحساب بيتم، وإيه اللي مش داخل فيه.</p></div>
+    <div class="about">
+      <div>
+        <p>الحاسبة بتستخدم معادلة القرض الثابت (Amortizing loan): القسط ثابت كل شهر، لكن تركيبه بيتغير — في أول الشهور معظمه فايدة، وفي الآخر معظمه أصل دين. الجدول بيوضح التحول ده شهر بشهر لحد ما الرصيد يوصل صفر.</p>
+        <p>إجمالي المدفوع = القسط × عدد الشهور، وإجمالي الفايدة = إجمالي المدفوع − مبلغ التمويل. الفايدة الشهرية = النسبة السنوية ÷ 12، وبتتحسب على الرصيد المتبقي في كل شهر.</p>
+      </div>
+      <div>
+        <div class="note">
+          <b>مش عرض تمويل</b>
+          <p>الصفحة أداة حسابية بس. النسبة والشروط الحقيقية بتيجي من الجهة الممولة، وكثير من التمويلات بتضيف مصاريف إدارية وتأمين على الحياة بتغيّر الرقم النهائي. اعتمد على العرض المكتوب من الجهة نفسها.</p>
+        </div>
+        <div class="note m" style="margin-top:12px">
+          <b>إيه اللي تقدر تعمله هنا</b>
+          <p>1. تحسب القسط لأي مبلغ ونسبة ومدة.<br>
+          2. تشوف إجمالي الفايدة ونسبتها.<br>
+          3. تتابع جدول السداد شهر بشهر.<br>
+          4. تقارن مدة 12 و36 و60 شهر.<br>
+          5. تشوف حالة القرض بدون فايدة.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div class="who"><div class="ak" style="width:30px;height:30px;border-radius:9px;font-size:11px">AK</div><span>Eng Amer Karim · AK125</span></div>
+    <div>أقساط — حاسبة القسط وجدول السداد · <span id="yr">2026</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var state = {sound:false, showAll:false};
+
+  function nv(id){
+    var v = parseFloat($(id).value);
+    return (isNaN(v) || v < 0) ? 0 : v;
+  }
+  function money(x){
+    var n = Math.round(x * 100) / 100;
+    return n.toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+  function money0(x){ return Math.round(x).toLocaleString("en-US"); }
+
+  function compute(){
+    var P = nv("amount"), annual = nv("rate"), n = Math.round(nv("months"));
+    var r = annual / 100 / 12;
+    var M = 0;
+    if(n > 0){
+      M = (r === 0) ? P / n : P * r / (1 - Math.pow(1 + r, -n));
+    }
+    var total = M * n;
+    var interest = total - P;
+
+    var rows = [], bal = P, i;
+    for(i = 1; i <= n; i++){
+      var intPart = bal * r;
+      var princ = M - intPart;
+      if(i === n){ princ = bal; intPart = M - princ; }
+      bal = bal - princ;
+      if(bal < 0.005) bal = 0;
+      rows.push({m:i, pay:M, interest:intPart, principal:princ, balance:bal});
+    }
+    return {P:P, annual:annual, n:n, r:r, M:M, total:total, interest:interest, rows:rows};
+  }
+
+  function drawChart(d){
+    var svg = $("chart");
+    var rows = d.rows.slice(0, 12);
+    if(!rows.length){ svg.innerHTML = ""; return; }
+    var maxPay = 0;
+    rows.forEach(function(r){ if(r.pay > maxPay) maxPay = r.pay; });
+    if(maxPay <= 0) maxPay = 1;
+    var w = 320, h = 190, base = h - 26, top = 12;
+    var slot = w / rows.length;
+    var barW = Math.min(16, slot * 0.55);
+    var parts = [];
+    rows.forEach(function(r, i){
+      var x = w - slot * (i + 1) + (slot - barW) / 2;
+      var hTotal = (r.pay / maxPay) * (base - top);
+      var hInt = (r.interest / maxPay) * (base - top);
+      var hPrin = hTotal - hInt;
+      var yInt = base - hTotal;
+      var yPrin = base - hPrin;
+      parts.push('<rect x="' + x.toFixed(1) + '" y="' + yPrin.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(0, hPrin).toFixed(1) + '" rx="2" fill="#8ce6b4" opacity="0.9"><animate attributeName="height" from="0" to="' + Math.max(0, hPrin).toFixed(1) + '" dur="0.6s" fill="freeze"/></rect>');
+      parts.push('<rect x="' + x.toFixed(1) + '" y="' + yInt.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(0, hInt).toFixed(1) + '" rx="2" fill="#ffcf7a" opacity="0.9"/>');
+    });
+    parts.push('<line x1="0" y1="' + base + '" x2="' + w + '" y2="' + base + '" stroke="rgba(255,255,255,.18)" stroke-width="1"/>');
+    parts.push('<text x="' + (w - 4) + '" y="' + (base + 16) + '" fill="#9fb0c0" font-size="10" text-anchor="end">شهر 1</text>');
+    parts.push('<text x="4" y="' + (base + 16) + '" fill="#9fb0c0" font-size="10" text-anchor="start">شهر ' + rows.length + '</text>');
+    svg.innerHTML = parts.join("");
+  }
+
+  function render(){
+    var d = compute();
+
+    $("stMonthly").textContent = money0(d.M);
+    $("stTotal").textContent = money0(d.total);
+    $("stInterest").textContent = money0(d.interest);
+
+    $("kMonthly").textContent = money(d.M);
+    $("kTotal").textContent = money(d.total);
+    $("kInterest").textContent = money(d.interest);
+    $("kPct").textContent = d.P > 0 ? (Math.round(d.interest / d.P * 1000) / 10) + "%" : "—";
+    $("kRateM").textContent = (Math.round(d.r * 10000) / 100) + "%";
+    $("kCount").textContent = d.n;
+    $("kFirstInt").textContent = d.rows.length ? money(d.rows[0].interest) : "—";
+    $("kLastInt").textContent = d.rows.length ? money(d.rows[d.rows.length - 1].interest) : "—";
+
+    $("eqLine").textContent = "M = " + money0(d.P) + " × " + (Math.round(d.r * 1000000) / 1000000) +
+      " / (1 - (1 + " + (Math.round(d.r * 1000000) / 1000000) + ")^-" + d.n + ") = " + money(d.M);
+
+    $("cap").textContent = "قسط " + money0(d.M) + " شهريًا · فايدة " + money0(d.interest) + " على " + d.n + " شهر";
+
+    var tb = $("tbody");
+    tb.innerHTML = "";
+    var show = state.showAll ? d.rows : d.rows.slice(0, 12);
+    show.forEach(function(r){
+      var tr = document.createElement("tr");
+      tr.innerHTML = '<td class="tnum">' + r.m + '</td><td class="tnum">' + money(r.pay) + '</td><td class="tnum">' +
+        money(r.interest) + '</td><td class="tnum">' + money(r.principal) + '</td><td class="tnum">' + money(r.balance) + '</td>';
+      tb.appendChild(tr);
+    });
+    $("moreBtn").textContent = state.showAll ? "اعرض أول 12 شهر" : "اعرض كل الشهور (" + d.n + ")";
+    $("schedHint").textContent = state.showAll
+      ? ("معروض كل الشهور (" + d.n + "). آخر رصيد في الجدول: " + money(d.rows.length ? d.rows[d.rows.length - 1].balance : 0) + ".")
+      : "معروض أول 12 شهر. اضغط الزرار تشوف الجدول كامل.";
+
+    drawChart(d);
+  }
+
+  // ---------- sound ----------
+  var ac = null;
+  function tick(){
+    if(!state.sound) return;
+    try{
+      if(!ac){ var AC = window.AudioContext || window.webkitAudioContext; ac = new AC(); }
+      if(ac.state === "suspended"){ ac.resume(); }
+      var t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(700, t);
+      o.frequency.exponentialRampToValueAtTime(460, t + 0.1);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.12, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.17);
+    }catch(e){}
+  }
+  function setSound(on){
+    state.sound = on;
+    $("sndBtn").setAttribute("aria-pressed", on ? "true" : "false");
+    $("sndTxt").textContent = on ? "صوت: مفتوح" : "صوت: مقفول";
+    if(on) tick();
+  }
+
+  // ---------- wiring ----------
+  ["amount","rate","months"].forEach(function(id){ $(id).addEventListener("input", render); });
+  $("goBtn").addEventListener("click", function(){ render(); tick(); });
+  $("r1").addEventListener("click", function(){ $("months").value = 12; render(); tick(); });
+  $("r2").addEventListener("click", function(){ $("months").value = 36; render(); tick(); });
+  $("r3").addEventListener("click", function(){ $("months").value = 60; render(); tick(); });
+  $("r4").addEventListener("click", function(){ $("rate").value = 0; render(); tick(); });
+  $("moreBtn").addEventListener("click", function(){ state.showAll = !state.showAll; render(); tick(); });
+  $("sndBtn").addEventListener("click", function(){ setSound(!state.sound); });
+  $("yr").textContent = new Date().getFullYear();
+  render();
+
+  // verification hook
+  window.__aqsat = {
+    set: function(P, annual, n){
+      if(typeof P === "number") $("amount").value = P;
+      if(typeof annual === "number") $("rate").value = annual;
+      if(typeof n === "number") $("months").value = n;
+      render();
+      return window.__aqsat.state();
+    },
+    state: function(){
+      var d = compute();
+      var r2 = function(x){ return Math.round(x * 100) / 100; };
+      return {
+        amount: d.P, annualRate: d.annual, months: d.n, monthlyRate: d.r,
+        monthly: r2(d.M), total: r2(d.total), interest: r2(d.interest),
+        rows: d.rows.length,
+        first: d.rows.length ? {interest:r2(d.rows[0].interest), principal:r2(d.rows[0].principal), balance:r2(d.rows[0].balance)} : null,
+        last: d.rows.length ? {interest:r2(d.rows[d.rows.length-1].interest), principal:r2(d.rows[d.rows.length-1].principal), balance:r2(d.rows[d.rows.length-1].balance)} : null
+      };
+    }
+  };
+})();
+</script>
+</body>
+</html>
